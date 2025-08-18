@@ -1,0 +1,122 @@
+[package]
+name = "burn_loki"
+description = "burn implementation of neural cellular automata fields"
+version = "0.1.0"
+edition = "2021"
+authors = ["mosure <mitchell@mosure.me>"]
+license = "MIT"
+keywords = [
+  "burn",
+  "nca",
+  "machine-learning",
+]
+categories = [
+  "computer-vision",
+  "graphics",
+  "rendering",
+]
+homepage = "https://github.com/mosure/burn_loki"
+repository = "https://github.com/mosure/burn_loki"
+readme = "README.md"
+exclude = [
+  ".devcontainer",
+  ".github",
+  "docs",
+  "dist",
+  "build",
+  "assets",
+  "credits",
+]
+
+
+[dependencies]
+# Burn core + tensors
+burn = { version = "0.18" }
+burn-core = { version = "0.18" }
+burn-cubecl = { version = "0.18" }
+burn-tensor = { version = "0.18" }
+burn-wgpu = { version = "0.18" }
+
+# CubeCL kernels and the WGPU runtime
+cubecl = { version = "=0.6.0", features = ["std"] }
+cubecl-macros = "=0.6.0"
+cubecl-wgpu = "=0.6.0"
+
+
+[dev-dependencies]
+bevy_burn = { git = "https://github.com/mosure/bevy_burn.git", rev = "ba417fa4462a908cc0a9077e4e0525d411a027df" }
+# bevy_egui = "0.34"
+# bevy-inspector-egui = "0.31"
+bevy_pancam = { git = "https://github.com/mosure/bevy_pancam.git", rev = "fff504340f87e7364b926c9a511d562b8b112a10" }
+criterion = "0.7"
+once_cell = "1.19"
+
+
+[dev-dependencies.bevy]
+git = "https://github.com/bevyengine/bevy.git"
+rev = "b79b8133c881942a42bb359f998bd8792c48c1bc"
+default-features = false
+features = [
+  "bevy_asset",
+  "bevy_core_pipeline",
+  "bevy_image",
+  "bevy_log",
+  "bevy_render",
+  "bevy_ui",
+  "bevy_winit",
+  "png",
+  "webgpu",
+  "x11",
+  "zstd_rust",
+]
+
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+console_error_panic_hook = "0.1"
+getrandom = { version = "0.3", default-features = false, features = ["wasm_js"] }
+wasm-bindgen = "0.2"
+
+[dependencies.web-sys]
+version = "0.3"
+features = [
+  'Document',
+  'Element',
+  'HtmlElement',
+  'Location',
+  'Node',
+  'Window',
+]
+
+
+[profile.dev.package."*"]
+opt-level = 3
+
+[profile.dev]
+opt-level = 1
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+opt-level = 3
+
+[profile.wasm-release]
+inherits = "release"
+opt-level = "z"
+lto = "fat"
+codegen-units = 1
+
+
+
+[[example]]
+name = "bevy"
+path = "example/bevy.rs"
+
+
+[[test]]
+name = "correctness"
+path = "test/correctness.rs"
+
+[[bench]]
+name = "kernels"
+harness = false
+path = "bench/kernels.rs"
