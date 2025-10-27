@@ -39,7 +39,7 @@ burn-wgpu = { version = "0.18" }
 
 # CubeCL kernels and the WGPU runtime
 cubecl = { version = "=0.6.0", features = ["std"] }
-cubecl-macros = "=0.6.0"
+cubecl-macros = "=0.7.0"
 cubecl-wgpu = "=0.6.0"
 
 
