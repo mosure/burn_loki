@@ -1490,7 +1490,7 @@ version = "0.18.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "a99029e20e31124a48fd9ed7a56898a878df224f7030940d40a88cc36a086cc9"
 dependencies = [
- "cubecl-common",
+ "cubecl-common 0.6.0",
  "rayon",
  "serde",
 ]
@@ -1811,7 +1811,7 @@ dependencies = [
  "console_error_panic_hook",
  "criterion",
  "cubecl",
- "cubecl-macros",
+ "cubecl-macros 0.8.0",
  "cubecl-wgpu",
  "getrandom 0.3.3",
  "once_cell",
@@ -2436,13 +2436,39 @@ dependencies = [
 ]
 
 [[package]]
+name = "cubecl-common"
+version = "0.8.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "4d733d3437e87635378a16dd6d26062b7f184e5a4dd3437486ed953514bf1efd"
+dependencies = [
+ "bytemuck",
+ "cfg-if",
+ "cfg_aliases",
+ "derive-new",
+ "derive_more",
+ "embassy-futures",
+ "embassy-time",
+ "half",
+ "hashbrown 0.15.5",
+ "log",
+ "num-traits",
+ "portable-atomic",
+ "portable-atomic-util",
+ "rand 0.9.2",
+ "serde",
+ "spin",
+ "wasm-bindgen-futures",
+ "web-time",
+]
+
+[[package]]
 name = "cubecl-convolution"
 version = "0.6.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "a324c7e684c627a2746fb4700a29b5881970c7f93cc06c66bcf3c2c5184af97b"
 dependencies = [
  "bytemuck",
- "cubecl-common",
+ "cubecl-common 0.6.0",
  "cubecl-core",
  "cubecl-matmul",
  "cubecl-random",
@@ -2461,9 +2487,9 @@ checksum = "bc4c683bb3ed715eed12cfeca6599dc554efb9371e85f783eb7c3ae0d3781274"
 dependencies = [
  "bitflags 2.9.2",
  "bytemuck",
- "cubecl-common",
+ "cubecl-common 0.6.0",
  "cubecl-ir",
- "cubecl-macros",
+ "cubecl-macros 0.6.0",
  "cubecl-runtime",
  "derive-new",
  "derive_more",
@@ -2484,7 +2510,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "0d06ed3e34f0a9f0a1ca225fc3351865a2ddf66966c73a7953dd27f1bbaed9b9"
 dependencies = [
  "bytemuck",
- "cubecl-common",
+ "cubecl-common 0.6.0",
  "cubecl-core",
  "cubecl-runtime",
  "derive-new",
@@ -2499,7 +2525,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "bf8898be518bd3df9f7d0df8c25e95f07cfc087c6485dda42e99add432e3463b"
 dependencies = [
  "bytemuck",
- "cubecl-common",
+ "cubecl-common 0.6.0",
  "cubecl-core",
  "cubecl-cpp",
  "cubecl-runtime",
@@ -2517,7 +2543,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "d9afb1c085f8d715fd8686ad77ada69e364c9cc16a51cf10a7d65ad88d760b6b"
 dependencies = [
  "bytemuck",
- "cubecl-common",
+ "cubecl-common 0.6.0",
  "cubecl-core",
  "cubecl-cpp",
  "cubecl-hip-sys",
@@ -2544,7 +2570,7 @@ version = "0.6.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "bbb72454fb17da66e60f98a011cce199ff0bb78c4e465236459af619039b6cd5"
 dependencies = [
- "cubecl-common",
+ "cubecl-common 0.6.0",
  "cubecl-macros-internal",
  "derive_more",
  "float-ord",
@@ -2563,7 +2589,23 @@ version = "0.6.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "72d61316b8a2ec26bb554745591174022bb048dbcc508091b15dd4f6fcb4793a"
 dependencies = [
- "cubecl-common",
+ "cubecl-common 0.6.0",
+ "darling 0.21.2",
+ "derive-new",
+ "ident_case",
+ "prettyplease",
+ "proc-macro2",
+ "quote",
+ "syn",
+]
+
+[[package]]
+name = "cubecl-macros"
+version = "0.8.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "0d0ac86afe6b0a48569cc839605cf62d1d46e482f3476a87130d5166dafcc5c0"
+dependencies = [
+ "cubecl-common 0.8.0",
  "darling 0.21.2",
  "derive-new",
  "ident_case",
@@ -2592,7 +2634,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "66af2716f458eed3bd14d810d9a90bc43dd35c5464b2fe4630a711a074892fb8"
 dependencies = [
  "bytemuck",
- "cubecl-common",
+ "cubecl-common 0.6.0",
  "cubecl-core",
  "cubecl-random",
  "cubecl-reduce",
@@ -2608,7 +2650,7 @@ version = "0.6.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "648731639463df215c01ee209477a2f233fb5168fb50e8df755e658ddaaf29f4"
 dependencies = [
- "cubecl-common",
+ "cubecl-common 0.6.0",
  "cubecl-core",
  "cubecl-runtime",
  "cubecl-std",
@@ -2642,7 +2684,7 @@ dependencies = [
  "bytemuck",
  "cfg-if",
  "cfg_aliases",
- "cubecl-common",
+ "cubecl-common 0.6.0",
  "cubecl-ir",
  "derive-new",
  "dirs",
@@ -2680,7 +2722,7 @@ dependencies = [
  "bytemuck",
  "cfg-if",
  "cfg_aliases",
- "cubecl-common",
+ "cubecl-common 0.6.0",
  "cubecl-core",
  "cubecl-runtime",
  "derive-new",
