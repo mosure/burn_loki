@@ -32,7 +32,7 @@ exclude = [
 [dependencies]
 # Burn core + tensors
 burn = { version = "0.18" }
-burn-core = { version = "0.18" }
+burn-core = { version = "0.19" }
 burn-cubecl = { version = "0.18" }
 burn-tensor = { version = "0.18" }
 burn-wgpu = { version = "0.18" }
